@@ -34,6 +34,21 @@ window.PROJECTS = [
     results: "XGBoost reached 0.545 PR-AUC and 0.987 ROC-AUC, catching 77.8% of illicit transactions at a top-1% alert budget, about 160 times better than random."
   },
   {
+    slug: "retail-manager",
+    year: "2026",
+    title: "Retail Manager: Multi-Tenant Retail Operations",
+    kind: "Full-stack",
+    summary: "A multi-tenant web app for running a retail business: inventory across locations, staff shifts, sales and an audit trail in one dashboard.",
+    role: "Solo",
+    stack: ["Next.js", "React", "TypeScript", "Prisma", "NextAuth", "MySQL", "Tailwind CSS"],
+    github: "https://github.com/adithyag11/RetailSpace",
+    demo: null,
+    report: null,
+    problem: "Small retail teams juggle stock counts, staff rosters and sales in separate tools. A multi-tenant product also has to keep every customer's data apart from everyone else's.",
+    approach: "Built on the Next.js App Router with React, Prisma and NextAuth. Every record hangs off an Organization, which keeps each tenant's data isolated. Server actions handle products, sales and shifts, and a route-protection proxy sends signed-out users to the login page. Sign-up uses email one-time codes through Resend, with Cloudflare Turnstile on the public forms. The data model covers products, stock by location (storefront or warehouse), suppliers, shifts, attendance, sales and an activity log, on SQLite in development and MySQL in production.",
+    results: "The app covers an analytics dashboard with Recharts sales trends, inventory with minimum-stock alerts, point-of-sale and sales history, staff scheduling with clock-in and clock-out, and an audit log. A written roadmap covers purchase orders, forecasting, loyalty and an AI assistant."
+  },
+  {
     slug: "skillora",
     year: "2026",
     title: "Skillora: AI-Powered Skill Gap Predictor",
@@ -61,6 +76,21 @@ window.PROJECTS = [
     problem: "E-commerce teams see traffic but not where, or why, shoppers drop off before buying.",
     approach: "I cleaned 74,817 events from 1,000 users into 10,000 user-sessions with pandas, using a session-level feature set that leaves out the purchase outcome so the model cannot learn the answer from its target. I compared Logistic Regression, Random Forest and Gradient Boosting with stratified 5-fold cross-validation; Gradient Boosting was best, with an AUC of 0.670. Sessions were then scored into Low, Medium and High intent, and three Tableau dashboards follow Simon's decision phases: Intelligence (what is happening), Design (why it happens) and Choice (what to do).",
     results: "The purchase rate rises from 32.3% for Low intent sessions to 64.3% for Medium and 87.2% for High, so the model ranks sessions usefully even though its AUC is modest. Medium intent holds the largest revenue pool, Rs. 1.80 million, so the recommended actions are cart reminders there, a simple checkout for High intent, and low-cost nudges for Low intent. The dataset is synthetic, so the work shows the method rather than real customer behaviour."
+  },
+  {
+    slug: "uplift-targeting",
+    year: "2026",
+    title: "Uplift-Based Campaign Targeting",
+    kind: "Marketing analytics",
+    summary: "Predicting who buys because of a marketing email, not just who buys, and deciding who should get one.",
+    role: "Solo",
+    stack: ["Python", "scikit-uplift", "CausalML", "LightGBM", "SHAP", "Streamlit"],
+    github: "https://github.com/adithyag11/uplift-targeting",
+    demo: null,
+    report: "", // held back for now; file is uplift-report.pdf
+    problem: "Response models rank customers by how likely they are to buy, which puts people who would have bought anyway at the top. The useful question is how much an email changes each customer's chance of buying.",
+    approach: "I used the public Hillstrom experiment, where 64,000 customers were randomly sent a men's email, a women's email or no email. Seven uplift models were tuned by cross-validation and compared with random and response-model baselines on a held-out test set with bootstrap intervals. A profit model turns the predictions into a targeting policy, shown in a four-page Streamlit app, with a scalability check on 1.4 million Criteo rows. The package has 96 tests with 97% coverage.",
+    results: "The men's email raised the two-week purchase rate from 0.57% to 1.25%, but no uplift model ranked buyers reliably better than a response model. The coupon, not the targeting, decided profitability: sending the men's email to everyone without a coupon is worth about $14,900 extra profit per 64,000 customers (95% interval $10,900 to $18,900)."
   }
 ];
 
@@ -100,7 +130,7 @@ window.INTERESTS = {
       title: "Applied machine learning",
       text: "Models that end up inside a product: graph ML, classification and risk scoring, with the evaluation to back them.",
       tags: ["GraphSAGE", "XGBoost", "PyTorch", "Gemini"],
-      proof: { slug: "aml-detection", label: "AML detection" }
+      proof: { slug: "uplift-targeting", label: "Uplift targeting" }
     }
   ]
 };
