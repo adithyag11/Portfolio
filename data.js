@@ -78,9 +78,9 @@ window.PROJECTS = [
     results: "The purchase rate rises from 32.3% for Low intent sessions to 64.3% for Medium and 87.2% for High, so the model ranks sessions usefully even though its AUC is modest. Medium intent holds the largest revenue pool, Rs. 1.80 million, so the recommended actions are cart reminders there, a simple checkout for High intent, and low-cost nudges for Low intent. The dataset is synthetic, so the work shows the method rather than real customer behaviour."
   },
   {
-    slug: "uplift-targeting",
+    slug: "campaign-targeting",
     year: "2026",
-    title: "Uplift-Based Campaign Targeting",
+    title: "Email Campaign Targeting & Profit Analysis",
     kind: "Marketing analytics",
     summary: "Predicting who buys because of a marketing email, not just who buys, and deciding who should get one.",
     role: "Solo",
@@ -130,7 +130,7 @@ window.INTERESTS = {
       title: "Applied machine learning",
       text: "Models that end up inside a product: graph ML, classification and risk scoring, with the evaluation to back them.",
       tags: ["GraphSAGE", "XGBoost", "PyTorch", "Gemini"],
-      proof: { slug: "uplift-targeting", label: "Uplift targeting" }
+      proof: { slug: "campaign-targeting", label: "Campaign targeting" }
     }
   ]
 };
